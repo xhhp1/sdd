@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>📋 قسم الجرد + الترقيات</title>
+
+<style>
+:root{
+  --menuW:240px;
+  --gold:#e0ca51;
+  --bg:#222;
+  --panel-bg:rgba(0,0,0,0.85);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family:Tahoma, Arial;
+  color:var(--gold);
+  background:#111 url("https://raw.githubusercontent.com/xhhp1/mechanics/main/images/mechan.png") center/cover fixed;
+}
+
+/* القائمة */
+.menu{
+  position:fixed;
+  right:0;
+  top:0;
+  width:var(--menuW);
+  height:100%;
+  background:rgba(0,0,0,0.9);
+  border-left:2px solid var(--gold);
+  padding:20px;
+}
+
+.menu h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.menu button{
+  width:100%;
+  margin-bottom:10px;
+  padding:10px;
+  background:#000;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.menu button:hover{
+  transform:translateX(-3px);
+  background:var(--gold);
+  color:#000;
+}
+
+/* المحتوى */
+.container{
+  margin-right:calc(var(--menuW) + 20px);
+  padding:20px;
+}
+
+.panel{
+  background:var(--panel-bg);
+  padding:15px;
+  border-radius:12px;
+  box-shadow:0 0 10px #000;
+  margin-bottom:15px;
+}
+
+/* inputs */
+textarea, input, select{
+  width:100%;
+  background:#000;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:10px;
+  font-family:Tahoma;
+}
+
+textarea{height:200px}
+
+.btn{
+  background:#000;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:10px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:hover{
+  background:var(--gold);
+  color:#000;
+}
+
+.title{
+  text-align:center;
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+.flex{
+  display:flex;
+  gap:10px;
+}
+
+.flex > div{flex:1}
+
+</style>
+</head>
+
+<body>
+
+<!-- القائمة -->
+<div class="menu">
+  <h2>⚙️ أدوات</h2>
+
+  <input id="startCode" type="number" placeholder="بداية الكود">
+
+  <button onclick="filterQualified()">🏆 المستحقين</button>
+  <button onclick="filterNotQualifiedOnly()">❌ غير المستحقين</button>
+  <button onclick="filterNotQualified()">⚡ توزيع ذكي</button>
+
+  <select id="levelSelect">
+    <option value="trainee">متدرب ⟵ مستوى 1</option>
+    <option value="1">1 ⟵ 2</option>
+    <option value="2">2 ⟵ 3</option>
+    <option value="3">3 ⟵ 4</option>
+    <option value="4">4 ⟵ 5</option>
+    <option value="5">5</option>
+  </select>
+
+  <button onclick="reassignByLevel()">🎯 حسب المستوى</button>
+  <button onclick="reassignCodes()">🔄 إعادة توزيع</button>
+
+  <select id="promotionType">
+    <option value="trainee-1">متدرب → 1</option>
+    <option value="1-2">1 → 2</option>
+    <option value="2-3">2 → 3</option>
+    <option value="3-4">3 → 4</option>
+    <option value="4-5">4 → 5</option>
+  </select>
+</div>
+
+<!-- المحتوى -->
+<div class="container">
+
+  <div class="panel">
+    <div class="title">📥 الإدخال</div>
+    <textarea id="inputText" placeholder="حط النص هنا..."></textarea>
+
+    <div class="flex">
+      <button class="btn" onclick="analyzeText()">تحليل</button>
+      <button class="btn" onclick="resetFields()">🗑️ مسح</button>
+    </div>
+  </div>
+
+  <div class="flex">
+
+    <div class="panel">
+      <div class="title">📋 النتيجة</div>
+      <textarea id="cleanedText" readonly></textarea>
+      <button class="btn" onclick="copyText()">نسخ</button>
+    </div>
+
+    <div class="panel">
+      <div class="title">📜 نموذج الترقيات</div>
+      <textarea id="promotionBox" readonly></textarea>
+      <button class="btn" onclick="generatePromotionForm()">توليد</button>
+      <button class="btn" onclick="copyPromotion()">نسخ</button>
+    </div>
+
+  </div>
+
+  <p id="counter" style="text-align:center;"></p>
+
+</div>
+
+<script>
+
+function getPromotionLevels(){
+  const type=document.getElementById("promotionType").value;
+  switch(type){
+    case "trainee-1":return["متدرب","1"];
+    case "1-2":return["1","2"];
+    case "2-3":return["2","3"];
+    case "3-4":return["3","4"];
+    case "4-5":return["4","5"];
+  }
+}
+
+function parseLines(){
+  const text=document.getElementById('inputText').value;
+  const seen=new Set();
+
+  return text.split("\n").map(line=>{
+    if(!line.trim()||line.includes("منصب شاغر")) return null;
+
+    const id=line.match(/<@[^>]+>/)?.[0];
+    if(!id||seen.has(id)) return null;
+
+    seen.add(id);
+    const checks=(line.match(/✅/g)||[]).length;
+
+    return {id,checks,qualified:checks>=2};
+  }).filter(x=>x);
+}
+
+function generatePromotionForm(){
+  const data=parseLines().filter(d=>d.qualified);
+  const levels=getPromotionLevels();
+
+  if(data.length===0){
+    promotionBox.value="⚠️ لا يوجد مستحقين";
+    return;
+  }
+
+  const names=data.map(d=>d.id).join("\n");
+
+  promotionBox.value=
+`*** ▬▬▬ ﷽ ▬▬▬
+\`\`\`diff
+-الموضوع: ترقيات مستوى (${levels[0]})
+\`\`\`
+
+\`\`\`
+أولا: ترقية الأسماء التالية من مستوى (${levels[0]}) إلى (${levels[1]})
+ثانياً: اعتماد الأكواد الجديدة
+ثالثاً: الحاقهم بالدورات
+\`\`\`
+
+${names}
+
+* مع تمنياتنا لهم بالتوفيق`;
+
+  counter.textContent=`📋 ${data.length} مستحق`;
+}
+
+/* functions */
+function analyzeText(){
+  let num=1;
+  cleanedText.value=parseLines().map(d=>`${d.id} G-${num++}`).join("\n");
+}
+function filterQualified(){
+  cleanedText.value=parseLines().filter(d=>d.qualified).map(d=>d.id).join("\n");
+}
+function filterNotQualifiedOnly(){
+  cleanedText.value=parseLines().filter(d=>!d.qualified).map(d=>d.id).join("\n");
+}
+function filterNotQualified(){
+  let start=parseInt(startCode.value)||500;
+  cleanedText.value=parseLines().filter(d=>!d.qualified).map(d=>`${d.id} G-${start++}`).join("\n");
+}
+function reassignCodes(){
+  cleanedText.value=parseLines().filter(d=>d.qualified).map((d,i)=>`${d.id} G-${400+i}`).join("\n");
+}
+function reassignByLevel(){
+  const ranges={"5":[100,144],"4":[145,184],"3":[185,269],"2":[270,399],"1":[400,699],"trainee":[700,999]};
+  const level=levelSelect.value;
+  let [start,end]=ranges[level];
+  let result=[];
+
+  for(let d of parseLines().filter(d=>d.qualified)){
+    if(start>end) break;
+    result.push(`${d.id} G-${start++}`);
+  }
+
+  cleanedText.value=result.join("\n");
+}
+
+function copyText(){navigator.clipboard.writeText(cleanedText.value);}
+function copyPromotion(){navigator.clipboard.writeText(promotionBox.value);}
+function resetFields(){
+  inputText.value="";
+  cleanedText.value="";
+  promotionBox.value="";
+}
+
+</script>
+
+</body>
+</html>

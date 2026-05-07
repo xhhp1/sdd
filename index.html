@@ -1,288 +1,550 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>📋 قسم الجرد + الترقيات</title>
+  <meta charset="UTF-8" />
+  <title>موقع اللاعب المعتمد ☑️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<style>
-:root{
-  --menuW:240px;
-  --gold:#e0ca51;
-  --bg:#222;
-  --panel-bg:rgba(0,0,0,0.85);
-}
+  <style>
+    :root{
+      --primary:#0e0edd;
+      --card-bg:#05051f;
+    }
 
-*{box-sizing:border-box}
-html,body{height:100%}
+    body, input, select, textarea, button, .label, .tab-btn {
+      font-size: 102% !important;
+    }
 
-body{
-  margin:0;
-  font-family:Tahoma, Arial;
-  color:var(--gold);
-  background:#111 url("https://raw.githubusercontent.com/xhhp1/mechanics/main/images/mechan.png") center/cover fixed;
-}
+    *{
+      box-sizing:border-box;
+    }
 
-/* القائمة */
-.menu{
-  position:fixed;
-  right:0;
-  top:0;
-  width:var(--menuW);
-  height:100%;
-  background:rgba(0,0,0,0.9);
-  border-left:2px solid var(--gold);
-  padding:20px;
-}
+    body{
+      margin:0;
+      font-family:"Tahoma",Arial,sans-serif;
+      background:url("https://raw.githubusercontent.com/xhhp1/imagefr/main/imgfr.jpg") no-repeat center center fixed;
+      background-size:cover;
+      color:#fff;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
 
-.menu h2{
-  text-align:center;
-  margin-bottom:20px;
-}
+    .app{
+      width:100%;
+      max-width:900px;
+      background:rgba(5, 5, 31, 0.55);
+      backdrop-filter:blur(8px);
+      border-radius:16px;
+      padding:20px 20px 30px;
+      box-shadow:0 0 25px #000;
+      transition:height 0.25s ease, padding 0.25s ease;
+    }
 
-.menu button{
-  width:100%;
-  margin-bottom:10px;
-  padding:10px;
-  background:#000;
-  border:1px solid var(--gold);
-  color:var(--gold);
-  cursor:pointer;
-  transition:.2s;
-}
+    h1{
+      margin:0 0 16px;
+      text-align:center;
+      font-size:24px;
+    }
 
-.menu button:hover{
-  transform:translateX(-3px);
-  background:var(--gold);
-  color:#000;
-}
+    .tabs{
+      display:flex;
+      flex-wrap:nowrap;
+      gap:8px;
+      margin-bottom:16px;
+      justify-content:center;
+      margin-inline:auto;
+    }
 
-/* المحتوى */
-.container{
-  margin-right:calc(var(--menuW) + 20px);
-  padding:20px;
-}
+    .tab-btn{
+      direction:ltr;
+      flex:0 0 auto;
+      min-width:120px;
+      border:none;
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:14px;
+      background:#111a;
+      cursor:pointer;
+      color:#fff;
+      box-shadow:0 0 10px #000;
+      transition:0.2s ease;
+      white-space:nowrap;
+    }
 
-.panel{
-  background:var(--panel-bg);
-  padding:15px;
-  border-radius:12px;
-  box-shadow:0 0 10px #000;
-  margin-bottom:15px;
-}
+    .tab-btn.active{
+      background:#fff;
+      color:#000;
+    }
 
-/* inputs */
-textarea, input, select{
-  width:100%;
-  background:#000;
-  color:var(--gold);
-  border:1px solid var(--gold);
-  padding:10px;
-  border-radius:8px;
-  margin-bottom:10px;
-  font-family:Tahoma;
-}
+    .tab-content{
+      display:none;
+    }
 
-textarea{height:200px}
+    .tab-content.active{
+      display:block;
+      animation:fadeIn 0.2s ease;
+    }
 
-.btn{
-  background:#000;
-  border:1px solid var(--gold);
-  color:var(--gold);
-  padding:10px;
-  cursor:pointer;
-  transition:.2s;
-}
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(4px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
 
-.btn:hover{
-  background:var(--gold);
-  color:#000;
-}
+    .section{
+      margin-bottom:16px;
+    }
 
-.title{
-  text-align:center;
-  font-size:22px;
-  margin-bottom:10px;
-}
+    .label{
+      display:block;
+      margin-bottom:4px;
+      font-size:14px;
+    }
 
-.flex{
-  display:flex;
-  gap:10px;
-}
+    input[type="number"],
+    input[type="text"],
+    input[type="datetime-local"],
+    select,
+    textarea{
+      width:100%;
+      padding:8px 10px;
+      border-radius:8px;
+      border:1px solid #333;
+      background:#020212;
+      color:#fff;
+      font-size:14px;
+      box-shadow:0 0 10px #000;
+    }
 
-.flex > div{flex:1}
+    textarea{
+      min-height:180px;
+      resize:vertical;
+      white-space:pre-wrap;
+    }
 
-</style>
+    .primary{
+      margin-top:10px;
+      border:none;
+      border-radius:999px;
+      padding:9px 16px;
+      font-size:14px;
+      background:#fff;
+      color:#000;
+      cursor:pointer;
+      box-shadow:0 0 10px #000;
+    }
+
+    .primary:hover{
+      opacity:0.9;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .result-box{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:10px;
+      background:#020212;
+      box-shadow:0 0 10px #000;
+      font-size:14px;
+      white-space:pre-wrap;
+    }
+
+    .select-wrap{
+      display:block;
+      position:relative;
+      transition:transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .select-wrap:hover{
+      transform:translateY(-2px) scale(1.01);
+      box-shadow:0 0 14px rgba(0,0,0,0.9);
+    }
+
+    .select-wrap:focus-within{
+      transform:translateY(-3px) scale(1.03);
+      box-shadow:0 0 20px rgba(0,0,0,1);
+    }
+  </style>
+
+  <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
 </head>
 
 <body>
 
-<!-- القائمة -->
-<div class="menu">
-  <h2>⚙️ أدوات</h2>
+<div class="app">
 
-  <input id="startCode" type="number" placeholder="بداية الكود">
+  <h1>✔️ Certified Players ✔️</h1>
 
-  <button onclick="filterQualified()">🏆 المستحقين</button>
-  <button onclick="filterNotQualifiedOnly()">❌ غير المستحقين</button>
-  <button onclick="filterNotQualified()">⚡ توزيع ذكي</button>
-
-  <select id="levelSelect">
-    <option value="trainee">متدرب ⟵ مستوى 1</option>
-    <option value="1">1 ⟵ 2</option>
-    <option value="2">2 ⟵ 3</option>
-    <option value="3">3 ⟵ 4</option>
-    <option value="4">4 ⟵ 5</option>
-    <option value="5">5</option>
-  </select>
-
-  <button onclick="reassignByLevel()">🎯 حسب المستوى</button>
-  <button onclick="reassignCodes()">🔄 إعادة توزيع</button>
-
-  <select id="promotionType">
-    <option value="trainee-1">متدرب → 1</option>
-    <option value="1-2">1 → 2</option>
-    <option value="2-3">2 → 3</option>
-    <option value="3-4">3 → 4</option>
-    <option value="4-5">4 → 5</option>
-  </select>
-</div>
-
-<!-- المحتوى -->
-<div class="container">
-
-  <div class="panel">
-    <div class="title">📥 الإدخال</div>
-    <textarea id="inputText" placeholder="حط النص هنا..."></textarea>
-
-    <div class="flex">
-      <button class="btn" onclick="analyzeText()">تحليل</button>
-      <button class="btn" onclick="resetFields()">🗑️ مسح</button>
-    </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab1">مدة الانتداب</button>
+    <button class="tab-btn" data-tab="tab4">إجازة خارجية</button>
+    <button class="tab-btn" data-tab="tab5">حساب استحقاق الانتداب</button>
   </div>
 
-  <div class="flex">
+  <!-- TAB 1 -->
+  <div id="tab1" class="tab-content active">
 
-    <div class="panel">
-      <div class="title">📋 النتيجة</div>
-      <textarea id="cleanedText" readonly></textarea>
-      <button class="btn" onclick="copyText()">نسخ</button>
+    <div class="section">
+      <span class="label">مدة انتدابك بالأيام (من 2 إلى 5) :</span>
+      <input type="number" id="days1" min="2" max="5" />
     </div>
 
-    <div class="panel">
-      <div class="title">📜 نموذج الترقيات</div>
-      <textarea id="promotionBox" readonly></textarea>
-      <button class="btn" onclick="generatePromotionForm()">توليد</button>
-      <button class="btn" onclick="copyPromotion()">نسخ</button>
+    <div class="section">
+      <span class="label">تاريخ ووقت بداية الانتداب :</span>
+      <input type="datetime-local" id="startDateTime1" />
     </div>
+
+    <button class="primary" id="calcEndBtn">
+      احسب تاريخ نهاية الانتداب
+    </button>
+
+    <div id="endResult" class="result-box"></div>
 
   </div>
 
-  <p id="counter" style="text-align:center;"></p>
+  <!-- TAB 4 -->
+  <div id="tab4" class="tab-content">
+
+    <div class="section">
+      <span class="label">الكوبي ايدي :</span>
+      <input type="text" id="copyId4" placeholder="الصق الكوبي ايدي هنا مثال : 853047739385774092" />
+    </div>
+
+    <div class="section">
+      <span class="label">الاسم و الكود :</span>
+      <input type="text" id="nameCode4" placeholder="مثال : حمد بن عسكر G-004" />
+    </div>
+
+    <div class="section">
+      <span class="label">مدة الإجازة (أيام):</span>
+      <input type="number" id="days4" min="1" />
+    </div>
+
+    <div class="section">
+      <span class="label">تاريخ بدء الإجازة:</span>
+      <input type="text" id="startDate4" placeholder="اختر تاريخ بدء الإجازة" />
+    </div>
+
+    <div class="section">
+      <span class="label">تاريخ انتهاء الإجازة:</span>
+      <input type="text" id="endDate4" placeholder="اختر تاريخ انتهاء الإجازة" />
+    </div>
+
+    <div class="section">
+      <span class="label">رابط الإجازة من قطاعك:</span>
+      <input type="text" id="link4" placeholder="ضع الرابط هنا (اختياري)" />
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="buildTab4">إنشاء النص</button>
+      <button class="primary" type="button" onclick="copyFrom('tab4Output')">نسخ</button>
+    </div>
+
+    <div class="section">
+      <span class="label">الناتج:</span>
+      <textarea id="tab4Output" readonly></textarea>
+    </div>
+
+  </div>
+
+  <!-- TAB 5 -->
+  <div id="tab5" class="tab-content">
+
+    <div class="section">
+      <span class="label">اختر رتبتك في المعتمد:</span>
+
+      <div class="select-wrap">
+        <select id="grade5">
+          <option value="">اختر رتبة المعتمد</option>
+          <option value="CD">CD (8 أيام)</option>
+          <option value="CC">CC (6 أيام)</option>
+          <option value="CB">CB (4 أيام)</option>
+          <option value="CA">CA (3 أيام)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="label">تاريخ نهاية انتداب :</span>
+      <input type="datetime-local" id="endDateTime5" />
+    </div>
+
+    <button class="primary" id="calcEntitlementBtn">
+      احسب تاريخ استحقاق الانتداب
+    </button>
+
+    <div id="entitlementResult5" class="result-box"></div>
+
+  </div>
 
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
 <script>
 
-function getPromotionLevels(){
-  const type=document.getElementById("promotionType").value;
-  switch(type){
-    case "trainee-1":return["متدرب","1"];
-    case "1-2":return["1","2"];
-    case "2-3":return["2","3"];
-    case "3-4":return["3","4"];
-    case "4-5":return["4","5"];
+  flatpickr("#startDateTime1", {
+    enableTime: true,
+    dateFormat: "Y-m-d\\TH:i",
+    time_24hr: false,
+    defaultHour: 12,
+    defaultMinute: 0
+  });
+
+  flatpickr("#startDate4", {
+    dateFormat: "Y-m-d"
+  });
+
+  flatpickr("#endDate4", {
+    dateFormat: "Y-m-d"
+  });
+
+  flatpickr("#endDateTime5", {
+    enableTime: true,
+    dateFormat: "Y-m-d\\TH:i",
+    time_24hr: false,
+    defaultHour: 12,
+    defaultMinute: 0
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+
+    btn.addEventListener('click', () => {
+
+      document.querySelectorAll('.tab-btn')
+      .forEach(b => b.classList.remove('active'));
+
+      document.querySelectorAll('.tab-content')
+      .forEach(c => c.classList.remove('active'));
+
+      btn.classList.add('active');
+
+      document.getElementById(btn.dataset.tab)
+      .classList.add('active');
+
+    });
+
+  });
+
+  // TAB 1
+  document.getElementById('calcEndBtn')
+  .addEventListener('click', () => {
+
+    const daysInput = document.getElementById('days1');
+    const startInput = document.getElementById('startDateTime1');
+    const resultEl = document.getElementById('endResult');
+
+    const days = parseInt(daysInput.value, 10);
+
+    if (isNaN(days) || days < 2 || days > 5){
+      resultEl.textContent =
+      '⚠️ الرجاء إدخال مدة بين 2 و 5 أيام.';
+      return;
+    }
+
+    if (!startInput.value){
+      resultEl.textContent =
+      '⚠️ الرجاء اختيار تاريخ ووقت البداية.';
+      return;
+    }
+
+    const start = new Date(startInput.value);
+
+    if (isNaN(start.getTime())){
+      resultEl.textContent =
+      '⚠️ التاريخ المدخل غير صالح.';
+      return;
+    }
+
+    const end = new Date(
+      start.getTime() + days * 24 * 60 * 60 * 1000
+    );
+
+    const options = {
+      year:'numeric',
+      month:'2-digit',
+      day:'2-digit',
+      hour:'2-digit',
+      minute:'2-digit',
+      hour12:true,
+      timeZone:'Asia/Riyadh'
+    };
+
+    const formatter = new Intl.DateTimeFormat('en-US', options);
+
+    const formatted = formatter.format(end);
+
+    resultEl.textContent =
+    'تاريخ انتهاء الانتداب : ' + formatted;
+
+  });
+
+  // TAB 4
+  document.getElementById('buildTab4')
+  .addEventListener('click', () => {
+
+    const copyId =
+    document.getElementById('copyId4').value.trim();
+
+    const nameCode =
+    document.getElementById('nameCode4').value.trim();
+
+    const days =
+    document.getElementById('days4').value.trim();
+
+    const start =
+    document.getElementById('startDate4').value.trim();
+
+    const end =
+    document.getElementById('endDate4').value.trim();
+
+    const link =
+    document.getElementById('link4').value.trim();
+
+    const out =
+    document.getElementById('tab4Output');
+
+    const duration = days || '0';
+
+    const finalLink = link || 'الرابط هنا';
+
+    const text =
+`منشن لنفسك : <@${copyId}>
+
+الاسم والكود: ${nameCode}
+
+**المدة: ${duration} **
+
+من تاريخ: ${start}
+
+إلى تاريخ: ${end}
+
+**رابط قبول الإجازة من قبل القطاع الأساسي: ${finalLink} **`;
+
+    out.value = text;
+
+  });
+
+  // TAB 5
+  const gradeDays = {
+    CD: 8,
+    CC: 6,
+    CB: 4,
+    CA: 3
+  };
+
+  document.getElementById('calcEntitlementBtn')
+  .addEventListener('click', () => {
+
+    const grade =
+    document.getElementById('grade5').value;
+
+    const endInput =
+    document.getElementById('endDateTime5');
+
+    const resultEl =
+    document.getElementById('entitlementResult5');
+
+    if (!grade){
+      resultEl.textContent =
+      '⚠️ الرجاء اختيار فئة الانتداب.';
+      return;
+    }
+
+    if (!endInput.value){
+      resultEl.textContent =
+      '⚠️ الرجاء اختيار تاريخ نهاية الانتداب.';
+      return;
+    }
+
+    const baseDate = new Date(endInput.value);
+
+    if (isNaN(baseDate.getTime())){
+      resultEl.textContent =
+      '⚠️ التاريخ المدخل غير صالح.';
+      return;
+    }
+
+    const daysToAdd = gradeDays[grade] || 0;
+
+    const target = new Date(
+      baseDate.getTime() + daysToAdd * 24 * 60 * 60 * 1000
+    );
+
+    const options = {
+      year:'numeric',
+      month:'2-digit',
+      day:'2-digit',
+      hour:'2-digit',
+      minute:'2-digit',
+      hour12:true,
+      timeZone:'Asia/Riyadh'
+    };
+
+    const formatter =
+    new Intl.DateTimeFormat('en-US', options);
+
+    const formatted =
+    formatter.format(target);
+
+    resultEl.textContent =
+    'تاريخ استحقاق الانتداب: ' + formatted;
+
+  });
+
+  // Copy
+  function copyFrom(id){
+
+    const el = document.getElementById(id);
+
+    if (!el) return;
+
+    const text =
+    el.value || el.textContent || '';
+
+    if (navigator.clipboard && window.isSecureContext){
+
+      navigator.clipboard.writeText(text);
+
+    } else {
+
+      const temp =
+      document.createElement('textarea');
+
+      temp.value = text;
+
+      document.body.appendChild(temp);
+
+      temp.select();
+
+      try{
+        document.execCommand('copy');
+      } catch(e){}
+
+      document.body.removeChild(temp);
+    }
   }
-}
 
-function parseLines(){
-  const text=document.getElementById('inputText').value;
-  const seen=new Set();
-
-  return text.split("\n").map(line=>{
-    if(!line.trim()||line.includes("منصب شاغر")) return null;
-
-    const id=line.match(/<@[^>]+>/)?.[0];
-    if(!id||seen.has(id)) return null;
-
-    seen.add(id);
-    const checks=(line.match(/✅/g)||[]).length;
-
-    return {id,checks,qualified:checks>=2};
-  }).filter(x=>x);
-}
-
-function generatePromotionForm(){
-  const data=parseLines().filter(d=>d.qualified);
-  const levels=getPromotionLevels();
-
-  if(data.length===0){
-    promotionBox.value="⚠️ لا يوجد مستحقين";
-    return;
-  }
-
-  const names=data.map(d=>d.id).join("\n");
-
-  promotionBox.value=
-`*** ▬▬▬ ﷽ ▬▬▬
-\`\`\`diff
--الموضوع: ترقيات مستوى (${levels[0]})
-\`\`\`
-
-\`\`\`
-أولا: ترقية الأسماء التالية من مستوى (${levels[0]}) إلى (${levels[1]})
-ثانياً: اعتماد الأكواد الجديدة
-ثالثاً: الحاقهم بالدورات
-\`\`\`
-
-${names}
-
-* مع تمنياتنا لهم بالتوفيق`;
-
-  counter.textContent=`📋 ${data.length} مستحق`;
-}
-
-/* functions */
-function analyzeText(){
-  let num=1;
-  cleanedText.value=parseLines().map(d=>`${d.id} G-${num++}`).join("\n");
-}
-function filterQualified(){
-  cleanedText.value=parseLines().filter(d=>d.qualified).map(d=>d.id).join("\n");
-}
-function filterNotQualifiedOnly(){
-  cleanedText.value=parseLines().filter(d=>!d.qualified).map(d=>d.id).join("\n");
-}
-function filterNotQualified(){
-  let start=parseInt(startCode.value)||500;
-  cleanedText.value=parseLines().filter(d=>!d.qualified).map(d=>`${d.id} G-${start++}`).join("\n");
-}
-function reassignCodes(){
-  cleanedText.value=parseLines().filter(d=>d.qualified).map((d,i)=>`${d.id} G-${400+i}`).join("\n");
-}
-function reassignByLevel(){
-  const ranges={"5":[100,144],"4":[145,184],"3":[185,269],"2":[270,399],"1":[400,699],"trainee":[700,999]};
-  const level=levelSelect.value;
-  let [start,end]=ranges[level];
-  let result=[];
-
-  for(let d of parseLines().filter(d=>d.qualified)){
-    if(start>end) break;
-    result.push(`${d.id} G-${start++}`);
-  }
-
-  cleanedText.value=result.join("\n");
-}
-
-function copyText(){navigator.clipboard.writeText(cleanedText.value);}
-function copyPromotion(){navigator.clipboard.writeText(promotionBox.value);}
-function resetFields(){
-  inputText.value="";
-  cleanedText.value="";
-  promotionBox.value="";
-}
+  window.copyFrom = copyFrom;
 
 </script>
 
 </body>
 </html>
+```
